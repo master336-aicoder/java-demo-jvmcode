@@ -1,0 +1,23 @@
+JVM: 21.0.2
+每轮执行 hotMethod(20000)，共 12 轮，观察耗时随 JIT 编译的变化：
+
+  第 1 轮: 0 ms
+  第 2 轮: 0 ms
+  第 3 轮: 0 ms
+  第 4 轮: 0 ms
+  第 5 轮: 0 ms
+  第 6 轮: 0 ms
+  第 7 轮: 0 ms
+  第 8 轮: 0 ms
+  第 9 轮: 0 ms
+  第10 轮: 0 ms
+  第11 轮: 0 ms
+  第12 轮: 0 ms
+
+内联观察：inlineHeavy(5_000_000) 连续 3 次
+  第1 次: 5 ms
+  第2 次: 4 ms
+  第3 次: 1 ms
+
+checksum = 75074397470400（防止 JIT 将结果优化掉）
+提示：加 -XX:+PrintCompilation 可看到 hotMethod 的 % 行(OSR)与 3/4 级编译。

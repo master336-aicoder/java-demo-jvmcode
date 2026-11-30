@@ -1,0 +1,2 @@
+19056 DiagnosticTarget
+22140 jdk.jcmd/sun.tools.jps.Jps

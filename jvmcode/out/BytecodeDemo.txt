@@ -1,0 +1,8 @@
+arithmetic(3,5) = 53
+sumLoop(10)     = 55
+makePerson      = Tom:20
+parseIntSafe    = -1
+sumList         = 6
+lambdaAndConcat = result=42
+
+提示：运行 javap -c -p -v -classpath jvmcode/out BytecodeDemo 查看对应字节码。

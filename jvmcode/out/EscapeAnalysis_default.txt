@@ -1,0 +1,12 @@
+逃逸分析默认值检查：
+  可用 java -XX:+PrintFlagsFinal -version | grep DoEscapeAnalysis 查看
+  可用 java -XX:+PrintFlagsFinal -version | grep EliminateAllocations 查看
+
+每组循环 20000000 次，先预热再测量 3 轮（单位 ms）
+
+  第1轮: 不逃逸(noEscape)=10 ms | 逃逸(escaping)=108 ms | 校验=OK
+  第2轮: 不逃逸(noEscape)=6 ms | 逃逸(escaping)=201 ms | 校验=OK
+  第3轮: 不逃逸(noEscape)=5 ms | 逃逸(escaping)=210 ms | 校验=OK
+
+说明：开启逃逸分析时 noEscape 通常明显更快，因其堆分配被消除；
+      用 -XX:-DoEscapeAnalysis 或 -XX:-EliminateAllocations 关闭后差距会缩小。

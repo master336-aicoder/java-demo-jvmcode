@@ -1,0 +1,5 @@
+DiagnosticTarget 启动，PID 可用 jps 查询；运行 90 秒后自动退出。
+已启动 5 类线程：sleeper / cpu-busy / allocator / deadlock-A / deadlock-B
+建议采样命令：jps -l | jstack -l <pid> | jstat -gcutil <pid> 1000 5
+             jcmd <pid> Thread.print | jcmd <pid> GC.class_histogram
+DiagnosticTarget 运行结束，退出。

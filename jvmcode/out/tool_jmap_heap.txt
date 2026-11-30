@@ -1,0 +1,2 @@
+Error: -heap option used
+Cannot connect to core dump or remote debug server. Use jhsdb jmap instead

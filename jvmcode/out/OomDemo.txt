@@ -1,0 +1,10 @@
+已分配 10 个 1MB Block
+java.lang.OutOfMemoryError: Java heap space
+Dumping heap to jvmcode/dumps/\java_pid18120.hprof ...
+Heap dump file created [18897820 bytes in 0.033 secs]
+
+=== 捕获 OOM ===
+类型: java.lang.OutOfMemoryError
+消息: Java heap space
+在分配第 16 个 Block 时失败，list 中保留了 15 个
+排查路径：查看 hs_err / heap dump，用 MAT 的 Leak Suspects 找 GC Roots 引用链

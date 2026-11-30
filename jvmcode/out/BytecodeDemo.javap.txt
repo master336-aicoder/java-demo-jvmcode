@@ -1,0 +1,165 @@
+Compiled from "BytecodeDemo.java"
+public class BytecodeDemo {
+  static final int CONST;
+
+  public BytecodeDemo();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  static int arithmetic(int, int);
+    Code:
+       0: iload_0
+       1: iload_1
+       2: iadd
+       3: istore_2
+       4: iload_2
+       5: bipush        7
+       7: imul
+       8: istore_3
+       9: iload_3
+      10: iconst_3
+      11: isub
+      12: ireturn
+
+  static int sumLoop(int);
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iconst_0
+       3: istore_2
+       4: iload_2
+       5: iload_0
+       6: if_icmpgt     19
+       9: iload_1
+      10: iload_2
+      11: iadd
+      12: istore_1
+      13: iinc          2, 1
+      16: goto          4
+      19: iload_1
+      20: ireturn
+
+  static java.lang.String makePerson(java.lang.String, int);
+    Code:
+       0: new           #9                  // class BytecodeDemo$Person
+       3: dup
+       4: aload_0
+       5: iload_1
+       6: invokespecial #11                 // Method BytecodeDemo$Person."<init>":(Ljava/lang/String;I)V
+       9: astore_2
+      10: aload_2
+      11: invokevirtual #14                 // Method BytecodeDemo$Person.introduce:()Ljava/lang/String;
+      14: areturn
+
+  static int parseIntSafe(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #18                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+       4: ireturn
+       5: astore_1
+       6: iconst_m1
+       7: ireturn
+    Exception table:
+       from    to  target type
+           0     4     5   Class java/lang/NumberFormatException
+
+  static int sumList(java.util.List<java.lang.Integer>);
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: aload_0
+       3: invokeinterface #26,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       8: astore_2
+       9: aload_2
+      10: invokeinterface #32,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      15: ifeq          38
+      18: aload_2
+      19: invokeinterface #38,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      24: checkcast     #19                 // class java/lang/Integer
+      27: astore_3
+      28: iload_1
+      29: aload_3
+      30: invokevirtual #42                 // Method java/lang/Integer.intValue:()I
+      33: iadd
+      34: istore_1
+      35: goto          9
+      38: iload_1
+      39: ireturn
+
+  static java.lang.String lambdaAndConcat(int);
+    Code:
+       0: invokedynamic #46,  0             // InvokeDynamic #0:applyAsInt:()Ljava/util/function/IntUnaryOperator;
+       5: astore_1
+       6: aload_1
+       7: iload_0
+       8: invokeinterface #50,  2           // InterfaceMethod java/util/function/IntUnaryOperator.applyAsInt:(I)I
+      13: invokedynamic #55,  0             // InvokeDynamic #1:makeConcatWithConstants:(I)Ljava/lang/String;
+      18: areturn
+
+  public static void main(java.lang.String[]);
+    Code:
+       0: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       3: iconst_3
+       4: iconst_5
+       5: invokestatic  #65                 // Method arithmetic:(II)I
+       8: invokedynamic #69,  0             // InvokeDynamic #2:makeConcatWithConstants:(I)Ljava/lang/String;
+      13: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      16: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      19: bipush        10
+      21: invokestatic  #76                 // Method sumLoop:(I)I
+      24: invokedynamic #79,  0             // InvokeDynamic #3:makeConcatWithConstants:(I)Ljava/lang/String;
+      29: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      32: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      35: ldc           #80                 // String Tom
+      37: bipush        20
+      39: invokestatic  #82                 // Method makePerson:(Ljava/lang/String;I)Ljava/lang/String;
+      42: invokedynamic #86,  0             // InvokeDynamic #4:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      47: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      50: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      53: ldc           #89                 // String abc
+      55: invokestatic  #91                 // Method parseIntSafe:(Ljava/lang/String;)I
+      58: invokedynamic #94,  0             // InvokeDynamic #5:makeConcatWithConstants:(I)Ljava/lang/String;
+      63: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      66: new           #95                 // class java/util/ArrayList
+      69: dup
+      70: invokespecial #97                 // Method java/util/ArrayList."<init>":()V
+      73: astore_1
+      74: aload_1
+      75: iconst_1
+      76: invokestatic  #98                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      79: invokeinterface #102,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      84: pop
+      85: aload_1
+      86: iconst_2
+      87: invokestatic  #98                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      90: invokeinterface #102,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      95: pop
+      96: aload_1
+      97: iconst_3
+      98: invokestatic  #98                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     101: invokeinterface #102,  2          // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     106: pop
+     107: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     110: aload_1
+     111: invokestatic  #106                // Method sumList:(Ljava/util/List;)I
+     114: invokedynamic #110,  0            // InvokeDynamic #6:makeConcatWithConstants:(I)Ljava/lang/String;
+     119: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     122: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     125: bipush        21
+     127: invokestatic  #111                // Method lambdaAndConcat:(I)Ljava/lang/String;
+     130: invokedynamic #114,  0            // InvokeDynamic #7:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     135: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     138: getstatic     #59                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     141: ldc           #115                // String \n提示：运行 javap -c -p -v -classpath jvmcode/out BytecodeDemo 查看对应字节码。
+     143: invokevirtual #70                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     146: return
+
+  private static int lambda$lambdaAndConcat$0(int);
+    Code:
+       0: iload_0
+       1: iconst_2
+       2: imul
+       3: ireturn
+}
